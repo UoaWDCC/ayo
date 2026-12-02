@@ -291,6 +291,7 @@ export default function JoinAyoBlock({ block }: { block: JoinStageBlock }) {
                       alt={image.alt}
                       width={480}
                       height={360}
+                      loading="eager"
                       className="h-full w-full object-cover grayscale"
                     />
                     {moment.label && (
