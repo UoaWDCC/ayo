@@ -22,6 +22,7 @@ import { Links } from './collections/Links'
 import { Opportunities } from './collections/Opportunities'
 import { TeamRoles } from './collections/TeamRoles'
 import { SiteSettings } from './globals/SiteSettings'
+import { emailConfig } from './lib/emailConfig'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -37,6 +38,7 @@ const dirname = path.dirname(filename)
 const r2PublicUrl = process.env.R2_PUBLIC_URL?.replace(/\/+$/, '')
 
 export default buildConfig({
+  ...emailConfig(process.env),
   admin: {
     user: Users.slug,
     theme: 'light',

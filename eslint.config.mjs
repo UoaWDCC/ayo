@@ -37,6 +37,7 @@ const eslintConfig = [
     ignores: [
       '.next/**',
       '.codex-handoff/**',
+      '.private/**',
       'playwright-report/**',
       'test-results/**',
       'src/payload-types.ts',

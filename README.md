@@ -102,6 +102,8 @@ For local upload testing without cloud storage, set `CMS_LOCAL_MEDIA=1` when run
 
 Vercel is the intended production host. The project owner should configure the values in `.env.example` for the Production environment before deploying `main`. Production uses AYO's MongoDB database and Backblaze B2 bucket.
 
+To enable admin password-reset emails, configure `PAYLOAD_PUBLIC_URL` and all `SMTP_*` settings. Set the public URL to the website origin and use an authorised sender address.
+
 GitHub Actions runs `pnpm check` and a Linux production build on pushes and pull requests. Complete the production admin login, media upload and content checks before connecting the client domain.
 
 ## Contributors
