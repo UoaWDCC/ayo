@@ -32,7 +32,7 @@ const event: EventCardData = {
 }
 
 describe('EventCard', () => {
-  it('retries a failed event image and fits the recovered poster', async () => {
+  it('retries a failed event image and fills its frame', async () => {
     vi.useFakeTimers()
     render(<EventCard event={{ ...event, image: '/api/media/file/poster.jpg' }} />)
     fireEvent.error(screen.getByAltText(event.title))
@@ -40,27 +40,16 @@ describe('EventCard', () => {
     expect(screen.getByAltText(event.title).getAttribute('src')).toContain(
       '/api/media/file/poster.jpg?imageRetry=1',
     )
-    const image = screen.getByAltText(event.title)
-    Object.defineProperties(image, {
-      naturalWidth: { configurable: true, value: 1000 },
-      naturalHeight: { configurable: true, value: 500 },
-    })
-    await act(async () => {
-      fireEvent.load(image)
-    })
-    expect(image.className).toContain('object-contain')
+    expect(screen.getByAltText(event.title).className).toContain('object-cover')
   })
 
-  it('shows wide posters in full', async () => {
+  it('fills both the card and detail image frames', () => {
     render(<EventCard event={event} />)
-    const image = screen.getByAltText(event.title)
-
-    Object.defineProperties(image, {
-      naturalWidth: { configurable: true, value: 1000 },
-      naturalHeight: { configurable: true, value: 500 },
-    })
-    fireEvent.load(image)
-    await waitFor(() => expect(image.className).toContain('object-contain'))
+    expect(screen.getByAltText(event.title).className).toContain('object-cover')
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(event.title) }))
+    expect(within(screen.getByRole('dialog')).getByAltText(event.title).className).toContain(
+      'object-cover',
+    )
   })
 
   it('renders the card summary and does not show panel content until opened', () => {

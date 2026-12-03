@@ -12,12 +12,11 @@ const TRANSITION_MS = 300
 
 type EventDetailsPanelProps = {
   event: EventCardData
-  containImage: boolean
   isOpen: boolean
   onClose: () => void
 }
 
-const EventDetailsPanel = ({ event, containImage, isOpen, onClose }: EventDetailsPanelProps) => {
+const EventDetailsPanel = ({ event, isOpen, onClose }: EventDetailsPanelProps) => {
   const { attempt, retrySrc, retry } = useImageRetry(event.image)
   const titleId = useId()
   const [shouldRender, setShouldRender] = useState(false)
@@ -112,7 +111,7 @@ const EventDetailsPanel = ({ event, containImage, isOpen, onClose }: EventDetail
                   alt={event.title}
                   width={450}
                   height={340}
-                  className={`w-full h-full object-contain ${containImage ? '' : 'sm:object-cover'}`}
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
 
