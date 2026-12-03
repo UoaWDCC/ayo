@@ -106,7 +106,7 @@ const EventDetailsPanel = ({ event, isOpen, onClose }: EventDetailsPanelProps) =
                   alt={event.title}
                   width={450}
                   height={340}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain sm:object-cover"
                 />
               </div>
 
@@ -114,7 +114,7 @@ const EventDetailsPanel = ({ event, isOpen, onClose }: EventDetailsPanelProps) =
                 {event.title}
               </h2>
 
-              <p className="text-sm text-muted mt-1">{event.subtitle}</p>
+              <p className="text-sm text-black/70 mt-1">{event.subtitle}</p>
 
               <p className="text-sm mt-4 text-black/70 leading-relaxed">{event.description}</p>
 
@@ -126,7 +126,9 @@ const EventDetailsPanel = ({ event, isOpen, onClose }: EventDetailsPanelProps) =
                       <li key={idx} className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
                         <span>{performance.time}</span>
                         <span>{performance.date}</span>
-                        <span className="text-muted text-right ml-auto">{performance.venue}</span>
+                        <span className="text-black/70 text-right ml-auto">
+                          {performance.venue}
+                        </span>
                         {performance.bookingUrl && (
                           <a
                             href={performance.bookingUrl}

@@ -25,8 +25,6 @@ type AboutUsQuoteVideoProps = {
 
 /**
  * Hover-to-preview quote block for the About Us page.
- * TODO: swap `posterImage` / `videoSrc` later
- * temporary dark placeholder
  */
 const AboutUsQuoteVideo = ({
   quote,
