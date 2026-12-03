@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import EventCard, { type EventCardData } from './EventCard'
 import PageTransitionProvider, { usePageTransitionPhase } from './PageTransitionProvider'
 
@@ -15,6 +15,7 @@ function TransitionStatus() {
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
 })
 
 const event: EventCardData = {
@@ -31,6 +32,25 @@ const event: EventCardData = {
 }
 
 describe('EventCard', () => {
+  it('retries a failed event image and fits the recovered poster', async () => {
+    vi.useFakeTimers()
+    render(<EventCard event={{ ...event, image: '/api/media/file/poster.jpg' }} />)
+    fireEvent.error(screen.getByAltText(event.title))
+    act(() => vi.advanceTimersByTime(1000))
+    expect(screen.getByAltText(event.title).getAttribute('src')).toContain(
+      '/api/media/file/poster.jpg?imageRetry=1',
+    )
+    const image = screen.getByAltText(event.title)
+    Object.defineProperties(image, {
+      naturalWidth: { configurable: true, value: 1000 },
+      naturalHeight: { configurable: true, value: 500 },
+    })
+    await act(async () => {
+      fireEvent.load(image)
+    })
+    expect(image.className).toContain('object-contain')
+  })
+
   it('shows wide posters in full', async () => {
     render(<EventCard event={event} />)
     const image = screen.getByAltText(event.title)

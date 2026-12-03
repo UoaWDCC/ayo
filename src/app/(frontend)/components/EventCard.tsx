@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 
 import EventDetailsPanel from './EventDetailsPanel'
+import { useImageRetry } from './useImageRetry'
 
 export type EventPerformance = {
   time: string
@@ -36,6 +37,7 @@ export type EventCardData = {
 const EventCard = ({ event }: { event: EventCardData }) => {
   const [isPanelOpen, setIsPanelOpen] = useState(false)
   const [containImage, setContainImage] = useState(false)
+  const { attempt, retrySrc, retry } = useImageRetry(event.image)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
@@ -61,7 +63,7 @@ const EventCard = ({ event }: { event: EventCardData }) => {
       card.removeEventListener('mouseenter', onEnter)
       card.removeEventListener('mouseleave', onLeave)
     }
-  }, [containImage])
+  }, [attempt, containImage])
 
   return (
     <div ref={cardRef} className="text-black">
@@ -75,7 +77,10 @@ const EventCard = ({ event }: { event: EventCardData }) => {
         <div className="w-full aspect-[4/3] overflow-hidden bg-[#EBEBEB]">
           <Image
             ref={imageRef}
-            src={event.image}
+            src={retrySrc}
+            key={`${event.image}-${attempt}`}
+            unoptimized={attempt > 0}
+            onError={retry}
             alt={event.title}
             width={400}
             height={300}

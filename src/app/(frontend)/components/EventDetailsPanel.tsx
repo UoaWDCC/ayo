@@ -6,6 +6,7 @@ import Image from 'next/image'
 import type { EventCardData } from './EventCard'
 import FakeScrollbar from './FakeScrollbar'
 import { announceModalOpen } from './modalEvents'
+import { useImageRetry } from './useImageRetry'
 
 const TRANSITION_MS = 300
 
@@ -17,6 +18,7 @@ type EventDetailsPanelProps = {
 }
 
 const EventDetailsPanel = ({ event, containImage, isOpen, onClose }: EventDetailsPanelProps) => {
+  const { attempt, retrySrc, retry } = useImageRetry(event.image)
   const titleId = useId()
   const [shouldRender, setShouldRender] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -103,7 +105,10 @@ const EventDetailsPanel = ({ event, containImage, isOpen, onClose }: EventDetail
             <div className="px-6">
               <div className="w-full aspect-[4/3] bg-[#EBEBEB]">
                 <Image
-                  src={event.image}
+                  src={retrySrc}
+                  key={`${event.image}-${attempt}`}
+                  unoptimized={attempt > 0}
+                  onError={retry}
                   alt={event.title}
                   width={450}
                   height={340}

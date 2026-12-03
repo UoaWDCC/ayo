@@ -1,10 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
-
-const MAX_RETRIES = 3
-const RETRY_DELAY_MS = 1000
+import { useImageRetry } from './useImageRetry'
 
 export default function RetryImage({
   src,
@@ -21,20 +18,7 @@ export default function RetryImage({
   className?: string
   priority?: boolean
 }) {
-  const [attempt, setAttempt] = useState(0)
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current)
-    },
-    [],
-  )
-
-  const retrySrc =
-    attempt > 0 && src.startsWith('/api/media/file/')
-      ? `${src.split('#')[0]}${src.includes('?') ? '&' : '?'}imageRetry=${attempt}`
-      : src
+  const { attempt, retrySrc, retry } = useImageRetry(src)
 
   return (
     <Image
@@ -47,13 +31,7 @@ export default function RetryImage({
       priority={priority}
       style={{ objectPosition: position }}
       unoptimized={attempt > 0}
-      onError={() => {
-        if (attempt >= MAX_RETRIES || timer.current) return
-        timer.current = setTimeout(() => {
-          timer.current = null
-          setAttempt(attempt + 1)
-        }, RETRY_DELAY_MS)
-      }}
+      onError={retry}
     />
   )
 }
