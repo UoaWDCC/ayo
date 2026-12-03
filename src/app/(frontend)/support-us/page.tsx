@@ -29,12 +29,10 @@ export default async function SupportUsPage() {
 
   const introductionContent = richTextBlocks[0]?.content
   const supportSummaryContent = richTextBlocks[1]?.content
-  // TODO: The Givealittle CMS link currently points to /givealittlelink; replace it when confirmed.
   const waysToGiveContent = richTextBlocks[2]?.content
   const getInTouchContent = richTextBlocks[3]?.content
 
   const tableBlock = page?.layout?.find((block) => block.blockType === 'table')
-  // TODO: Table row links currently point to /support-us; replace them when destinations are confirmed.
   const donationRows = tableBlock?.rows ?? []
 
   const quoteBlock = page?.layout?.find((block) => block.blockType === 'quote')
@@ -124,8 +122,12 @@ export default async function SupportUsPage() {
               Want to support us?
             </h2>
 
-            <Button href="/contact-us" className="support-cta-fade mt-6">
-              Click Here
+            <Button
+              href="https://givealittle.co.nz/org/ayorchestra"
+              external
+              className="support-cta-fade mt-6"
+            >
+              Donate on Givealittle
             </Button>
           </StaggerReveal>
         </div>

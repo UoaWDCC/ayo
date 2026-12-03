@@ -26,6 +26,7 @@ interface TeamMemberWithRole extends TeamMember {
 }
 
 interface OurTeamProps {
+  subtitle?: string | null
   team: Person[]
   introText?: SerializedEditorState
   leadershipText?: SerializedEditorState
@@ -227,6 +228,7 @@ function LeadershipPhoto({
 
 export default function OurTeam({
   team,
+  subtitle,
   introText,
   leadershipText,
   leadershipImageUrl,
@@ -249,9 +251,8 @@ export default function OurTeam({
           Our <em>Team</em>
         </h2>
 
-        {/* TODO: move this sub-line into Payload alongside the section's rich text. */}
         <p className={`${FADE} mt-4 text-[18px] leading-[22px] text-[#B2B2B2] italic`}>
-          The people who keep AYO running, on and off the stage.
+          {subtitle ?? 'The people who keep AYO running, on and off the stage.'}
         </p>
 
         {introText && (

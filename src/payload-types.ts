@@ -179,6 +179,10 @@ export interface Page {
             blockType: 'hero';
           }
         | {
+            /**
+             * Optional subtitle for the About Us players, team or alumni section.
+             */
+            subtitle?: string | null;
             content: {
               root: {
                 type: string;
@@ -952,6 +956,7 @@ export interface PagesSelect<T extends boolean = true> {
         'rich-text'?:
           | T
           | {
+              subtitle?: T;
               content?: T;
               id?: T;
               blockName?: T;

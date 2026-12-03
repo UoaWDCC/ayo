@@ -18,6 +18,9 @@ interface AboutUsFilterProps {
   people: Person[]
   playersDesc?: SerializedEditorState
   alumniDesc?: SerializedEditorState
+  playersSubtitle?: string | null
+  alumniSubtitle?: string | null
+  teamSubtitle?: string | null
   teamIntroText?: SerializedEditorState
   leadershipText?: SerializedEditorState
   leadershipImageUrl?: string
@@ -44,6 +47,9 @@ export default function AboutUsFilter({
   people,
   playersDesc,
   alumniDesc,
+  playersSubtitle,
+  alumniSubtitle,
+  teamSubtitle,
   teamIntroText,
   leadershipText,
   leadershipImageUrl,
@@ -109,8 +115,9 @@ export default function AboutUsFilter({
           {(filter === 'All' || filter === 'Players') && (
             <Grid
               title="Players"
-              /* TODO: move these sub-lines into Payload alongside each section's rich text. */
-              subtitle="The young musicians who make up the orchestra this season."
+              subtitle={
+                playersSubtitle ?? 'The young musicians who make up the orchestra this season.'
+              }
               people={players}
               desc={playersDesc}
               linkName="Become A Player"
@@ -123,6 +130,7 @@ export default function AboutUsFilter({
           {(filter === 'All' || filter === 'Team') && (
             <OurTeam
               team={team}
+              subtitle={teamSubtitle}
               introText={teamIntroText}
               leadershipText={leadershipText}
               leadershipImageUrl={leadershipImageUrl}
@@ -134,7 +142,9 @@ export default function AboutUsFilter({
           {(filter === 'All' || filter === 'Alumni') && (
             <Grid
               title="Alumni"
-              subtitle="Players who came through AYO and went on to music and beyond."
+              subtitle={
+                alumniSubtitle ?? 'Players who came through AYO and went on to music and beyond.'
+              }
               people={alumni}
               desc={alumniDesc}
               linkName="Join the AYO Alumni Network"

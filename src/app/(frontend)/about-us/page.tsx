@@ -92,8 +92,11 @@ export default async function AboutUsPage() {
         <AboutUsFilter
           people={people}
           playersDesc={playersDesc?.content}
+          playersSubtitle={playersDesc?.subtitle}
           alumniDesc={alumniDesc?.content}
+          alumniSubtitle={alumniDesc?.subtitle}
           teamIntroText={teamIntroText?.content}
+          teamSubtitle={teamIntroText?.subtitle}
           leadershipText={leadershipText?.content}
           leadershipImageUrl={leadershipImageUrl}
           executiveText={executiveText?.content}
