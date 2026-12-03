@@ -65,20 +65,20 @@ export default function SiteShell({
 
   return (
     <>
-      {/* `main` itself must stay transparent — only the page content inside it is
+      {/* The wrapper must stay transparent — only the page content inside it is
           opaque. The trailing spacer (exactly as tall as the footer) is the one
-          part of `main` with nothing painted on it, so once the page has been
+          part of the wrapper with nothing painted on it, so once the page has been
           scrolled far enough for that spacer to enter the viewport, the sticky
           footer sitting behind it (pulled up to overlap that same spacer via a
           matching negative margin) shows through — the page appears to slide
           up and off the footer underneath it.
-          Because `main` stacks above the footer, it ignores pointer events so clicks
+          Because the wrapper stacks above the footer, it ignores pointer events so clicks
           over the spacer fall through to the footer's links; the page content
           (wrapped in a layout-neutral `contents` div) opts back in. */}
-      <main className="relative z-10 pointer-events-none">
+      <div className="relative z-10 pointer-events-none">
         <div className="contents pointer-events-auto">{children}</div>
         <div style={{ height: footerHeight }} aria-hidden="true" />
-      </main>
+      </div>
       <div
         className="sticky bottom-0 z-0"
         style={footerHeight ? { marginTop: -footerHeight } : undefined}

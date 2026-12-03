@@ -39,15 +39,17 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
   }))
 
   return (
-    <NewsArticleContent
-      title={post.title}
-      author={post.author ?? ''}
-      date={formatPublishedDate(post.publishedDate)}
-      category={post.category ? categoryLabel(post.category) : null}
-      heroImageUrl={heroImageUrl}
-      description={post.description}
-      remainingPhotos={remainingPhotos}
-      relatedPosts={relatedPosts}
-    />
+    <main>
+      <NewsArticleContent
+        title={post.title}
+        author={post.author ?? ''}
+        date={formatPublishedDate(post.publishedDate)}
+        category={post.category ? categoryLabel(post.category) : null}
+        heroImageUrl={heroImageUrl}
+        description={post.description}
+        remainingPhotos={remainingPhotos}
+        relatedPosts={relatedPosts}
+      />
+    </main>
   )
 }
