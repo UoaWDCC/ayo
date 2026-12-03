@@ -70,6 +70,10 @@ function getTeamSections(team: Person[]) {
           typeof person.photo === 'object' && person.photo !== null && person.photo.url
             ? person.photo.url
             : undefined,
+        imagePosition:
+          typeof person.photo === 'object' && person.photo !== null
+            ? `${person.photo.focalX ?? 50}% ${person.photo.focalY ?? 50}%`
+            : undefined,
         description: person.description ?? undefined,
         years: person.years,
         roles: allRoles,

@@ -40,7 +40,11 @@ const AboutUsSection = ({
 
       {/* Full-bleed media break — deliberately outside the gutter. */}
       <ScrollReveal className="w-full my-12.5">
-        <AboutUsQuoteStatic quote={quote} image={quoteImageUrl} caption={quoteCaption} />
+        <AboutUsQuoteStatic
+          quote={quote}
+          image={quoteImageUrl ?? '/hero-placeholder.jpg'}
+          caption={quoteCaption}
+        />
       </ScrollReveal>
 
       {reachAndAlumniText && (

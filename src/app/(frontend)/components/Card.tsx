@@ -66,6 +66,7 @@ const Card = ({ person, fadeClass }: CardProps) => {
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
                 className="object-cover"
+                style={{ objectPosition: person.imagePosition }}
               />
             </div>
           )}

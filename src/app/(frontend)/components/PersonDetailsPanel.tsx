@@ -13,6 +13,7 @@ export type PersonPanelData = {
   /** Instrument or role, shown under the name. */
   role?: string
   imageUrl?: string
+  imagePosition?: string
   description?: string
   /** Years with AYO, as typed in the CMS. */
   years?: string
@@ -129,6 +130,7 @@ const PersonDetailsPanel = ({ person, isOpen, onClose }: PersonDetailsPanelProps
                     fill
                     sizes="448px"
                     className="object-cover"
+                    style={{ objectPosition: person.imagePosition }}
                   />
                 </div>
               )}
