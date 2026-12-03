@@ -1,9 +1,9 @@
 'use client'
 
 import { gsap } from 'gsap'
-import Image from 'next/image'
 import React, { useEffect, useRef, useState } from 'react'
 import PersonDetailsPanel, { type PersonPanelData } from './PersonDetailsPanel'
+import PersonImage from './PersonImage'
 
 type CardProps = {
   person: PersonPanelData
@@ -60,13 +60,12 @@ const Card = ({ person, fadeClass }: CardProps) => {
         <div className="relative w-full aspect-square overflow-hidden bg-[#EBEBEB]">
           {person.imageUrl && (
             <div ref={imageRef} className="absolute inset-0">
-              <Image
+              <PersonImage
+                key={person.imageUrl}
                 src={person.imageUrl}
                 alt={person.name}
-                fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover"
-                style={{ objectPosition: person.imagePosition }}
+                position={person.imagePosition}
               />
             </div>
           )}
