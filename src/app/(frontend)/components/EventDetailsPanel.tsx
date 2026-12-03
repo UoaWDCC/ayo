@@ -11,11 +11,12 @@ const TRANSITION_MS = 300
 
 type EventDetailsPanelProps = {
   event: EventCardData
+  containImage: boolean
   isOpen: boolean
   onClose: () => void
 }
 
-const EventDetailsPanel = ({ event, isOpen, onClose }: EventDetailsPanelProps) => {
+const EventDetailsPanel = ({ event, containImage, isOpen, onClose }: EventDetailsPanelProps) => {
   const titleId = useId()
   const [shouldRender, setShouldRender] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -106,7 +107,7 @@ const EventDetailsPanel = ({ event, isOpen, onClose }: EventDetailsPanelProps) =
                   alt={event.title}
                   width={450}
                   height={340}
-                  className="w-full h-full object-contain sm:object-cover"
+                  className={`w-full h-full object-contain ${containImage ? '' : 'sm:object-cover'}`}
                 />
               </div>
 

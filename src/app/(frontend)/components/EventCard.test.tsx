@@ -31,6 +31,18 @@ const event: EventCardData = {
 }
 
 describe('EventCard', () => {
+  it('shows wide posters in full', async () => {
+    render(<EventCard event={event} />)
+    const image = screen.getByAltText(event.title)
+
+    Object.defineProperties(image, {
+      naturalWidth: { configurable: true, value: 1000 },
+      naturalHeight: { configurable: true, value: 500 },
+    })
+    fireEvent.load(image)
+    await waitFor(() => expect(image.className).toContain('object-contain'))
+  })
+
   it('renders the card summary and does not show panel content until opened', () => {
     render(<EventCard event={event} />)
 

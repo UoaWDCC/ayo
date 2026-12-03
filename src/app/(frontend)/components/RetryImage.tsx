@@ -6,16 +6,20 @@ import { useEffect, useRef, useState } from 'react'
 const MAX_RETRIES = 3
 const RETRY_DELAY_MS = 1000
 
-export default function PersonImage({
+export default function RetryImage({
   src,
   alt,
   sizes,
   position,
+  className = 'object-cover',
+  priority = false,
 }: {
   src: string
   alt: string
   sizes: string
   position?: string
+  className?: string
+  priority?: boolean
 }) {
   const [attempt, setAttempt] = useState(0)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -39,7 +43,8 @@ export default function PersonImage({
       alt={alt}
       fill
       sizes={sizes}
-      className="object-cover"
+      className={className}
+      priority={priority}
       style={{ objectPosition: position }}
       unoptimized={attempt > 0}
       onError={() => {

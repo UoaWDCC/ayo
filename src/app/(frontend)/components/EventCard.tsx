@@ -35,6 +35,7 @@ export type EventCardData = {
 
 const EventCard = ({ event }: { event: EventCardData }) => {
   const [isPanelOpen, setIsPanelOpen] = useState(false)
+  const [containImage, setContainImage] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
@@ -46,7 +47,7 @@ const EventCard = ({ event }: { event: EventCardData }) => {
 
     const onEnter = () => {
       gsap.to(card, { y: -4, duration: 0.25, ease: 'power2.out' })
-      gsap.to(image, { scale: 1.05, duration: 0.4, ease: 'power2.out' })
+      if (!containImage) gsap.to(image, { scale: 1.05, duration: 0.4, ease: 'power2.out' })
     }
     const onLeave = () => {
       gsap.to(card, { y: 0, duration: 0.25, ease: 'power2.in' })
@@ -60,7 +61,7 @@ const EventCard = ({ event }: { event: EventCardData }) => {
       card.removeEventListener('mouseenter', onEnter)
       card.removeEventListener('mouseleave', onLeave)
     }
-  }, [])
+  }, [containImage])
 
   return (
     <div ref={cardRef} className="text-black">
@@ -78,7 +79,12 @@ const EventCard = ({ event }: { event: EventCardData }) => {
             alt={event.title}
             width={400}
             height={300}
-            className="w-full h-full object-cover"
+            onLoad={(e) => {
+              const { naturalWidth, naturalHeight } = e.currentTarget
+              const ratio = naturalWidth / naturalHeight
+              setContainImage(ratio < 1.1 || ratio > 1.6)
+            }}
+            className={`w-full h-full ${containImage ? 'object-contain' : 'object-cover'}`}
           />
         </div>
 
@@ -124,6 +130,7 @@ const EventCard = ({ event }: { event: EventCardData }) => {
 
       <EventDetailsPanel
         event={event}
+        containImage={containImage}
         isOpen={isPanelOpen}
         onClose={() => {
           setIsPanelOpen(false)

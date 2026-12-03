@@ -1,8 +1,8 @@
 'use client'
 
-import Image from 'next/image'
 import React, { useEffect, useState } from 'react'
 import NavBar from './NavBar'
+import RetryImage from './RetryImage'
 import type { HeroImage } from '@/lib/heroImage'
 
 type HeroProps = {
@@ -43,11 +43,10 @@ const Hero = ({ title, subtitle, backgroundImage }: HeroProps) => {
             className="hero-background absolute inset-0 md:top-[-5%] md:bottom-[-5%]"
             style={{ ['--hero-parallax' as string]: `${scrollY * PARALLAX_FACTOR}px` }}
           >
-            <Image
+            <RetryImage
+              key={backgroundImage.url}
               src={backgroundImage.url}
               alt={title}
-              width={backgroundImage.width}
-              height={backgroundImage.height}
               sizes="100vw"
               priority
               className="absolute inset-0 h-full w-full object-cover object-center animate-hero-zoom"

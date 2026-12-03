@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import FakeScrollbar from './FakeScrollbar'
 import { announceModalOpen } from './modalEvents'
-import PersonImage from './PersonImage'
+import RetryImage from './RetryImage'
 
 const TRANSITION_MS = 300
 
@@ -125,7 +125,7 @@ const PersonDetailsPanel = ({ person, isOpen, onClose }: PersonDetailsPanelProps
                   its rows aligned, a drawer would just show a large empty block. */}
               {person.imageUrl && (
                 <div className="relative w-full aspect-square bg-[#EBEBEB]">
-                  <PersonImage
+                  <RetryImage
                     key={person.imageUrl}
                     src={person.imageUrl}
                     alt={person.name}
