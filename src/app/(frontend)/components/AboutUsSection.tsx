@@ -1,6 +1,6 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import React from 'react'
-import Image from 'next/image'
+import RetryImage from './RetryImage'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 
 import AboutUsQuoteStatic from './AboutUsQuoteStatic'
@@ -56,7 +56,7 @@ const AboutUsSection = ({
       )}
 
       <ScrollReveal className="relative h-[320px] md:h-[420px] w-full overflow-hidden my-12.5">
-        <Image
+        <RetryImage
           src={bannerImageUrl ?? '/about-us-quote-poster.jpg'}
           alt="Auckland Youth Orchestra performing"
           fill

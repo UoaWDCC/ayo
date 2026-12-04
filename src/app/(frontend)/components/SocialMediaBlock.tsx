@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import RetryImage from './RetryImage'
 import Link from 'next/link'
 
 import Button from './Button'
@@ -65,7 +66,7 @@ export default async function SocialMediaBlock() {
                   rel="noopener noreferrer"
                   className="social-fade block overflow-hidden bg-[#EBEBEB] transition-opacity hover:opacity-70"
                 >
-                  <Image
+                  <RetryImage
                     className="w-full h-auto aspect-square object-cover"
                     src={post.imageUrl}
                     width={279}

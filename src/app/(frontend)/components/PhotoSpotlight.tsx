@@ -1,5 +1,6 @@
 'use client'
 import Image from 'next/image'
+import RetryImage from './RetryImage'
 import { useState } from 'react'
 import Spacer, { SpacerTime } from './PhotoSpotlightSpacer'
 
@@ -44,14 +45,14 @@ const PhotoSpotlight = ({
       >
         {/* Both images stay mounted and crossfade via opacity so hovering never
             re-triggers a network load / flash of the swapped src. */}
-        <Image
+        <RetryImage
           src={staticImgSrc}
           alt="alt text"
           fill
           className="object-cover object-center"
           priority
         />
-        <Image
+        <RetryImage
           src={hoverImgSrc}
           alt=""
           fill

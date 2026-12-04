@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import Image from 'next/image'
+import RetryImage from './RetryImage'
 
 type AboutUsQuoteVideoProps = {
   /** quote overlay text. omit to render the block without a quote. */
@@ -83,7 +84,7 @@ const AboutUsQuoteVideo = ({
           <source src={videoSrc} type="video/mp4" />
         </video>
       ) : posterImage ? (
-        <Image
+        <RetryImage
           src={posterImage}
           alt=""
           fill

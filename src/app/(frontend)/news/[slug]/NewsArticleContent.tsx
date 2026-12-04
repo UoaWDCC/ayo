@@ -3,7 +3,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
-import Image from 'next/image'
+import RetryImage from '../../components/RetryImage'
 import { useEffect, useRef, useState } from 'react'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import Button from '../../components/Button'
@@ -162,7 +162,7 @@ const NewsArticleContent = ({
             style={{ transform: `translateY(${scrollY * PARALLAX_FACTOR}px)` }}
           >
             {heroImageUrl && (
-              <Image src={heroImageUrl} alt={title} fill className="object-cover" priority />
+              <RetryImage src={heroImageUrl} alt={title} fill className="object-cover" priority />
             )}
           </div>
           {/* Dark scrim (matches the shared Hero), with the gradient layered on top */}
@@ -210,7 +210,7 @@ const NewsArticleContent = ({
             <div ref={photosRef} className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
               {remainingPhotos.map((photo) => (
                 <div key={photo.id} className="article-photo-item relative aspect-4/3 w-full">
-                  <Image src={photo.src} alt={photo.alt} fill className="object-cover" />
+                  <RetryImage src={photo.src} alt={photo.alt} fill className="object-cover" />
                 </div>
               ))}
             </div>
@@ -220,7 +220,10 @@ const NewsArticleContent = ({
           {relatedPosts.length > 0 && (
             <div className="mt-20 border-t border-[#EBEBEB] pt-10">
               <h2 className="text-2xl font-semibold mb-8">Related Posts</h2>
-              <div ref={relatedRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div
+                ref={relatedRef}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+              >
                 {relatedPosts.map((related) => (
                   <Link
                     key={related.id}
@@ -229,7 +232,7 @@ const NewsArticleContent = ({
                   >
                     <div className="relative aspect-4/3 w-full mb-3 overflow-hidden bg-[#EBEBEB]">
                       {related.image && (
-                        <Image
+                        <RetryImage
                           src={related.image}
                           alt={related.title}
                           fill

@@ -1,5 +1,5 @@
 import type React from 'react'
-import Image from 'next/image'
+import Image from '../RetryImage'
 import Button from '../Button'
 import ScrollAnimation from './ScrollAnimation'
 import { safeHref } from '@/lib/urls'

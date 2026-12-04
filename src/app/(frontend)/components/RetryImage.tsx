@@ -1,37 +1,47 @@
 'use client'
 
-import Image from 'next/image'
+import Image, { type ImageProps } from 'next/image'
+import { forwardRef } from 'react'
 import { useImageRetry } from './useImageRetry'
 
-export default function RetryImage({
-  src,
-  alt,
-  sizes,
-  position,
-  className = 'object-cover',
-  priority = false,
-}: {
-  src: string
-  alt: string
-  sizes: string
-  position?: string
-  className?: string
-  priority?: boolean
-}) {
+type RetryImageProps = Omit<ImageProps, 'src'> & { src: string; position?: string }
+
+const RetryImage = forwardRef<HTMLImageElement, RetryImageProps>(function RetryImage(
+  {
+    src,
+    alt,
+    position,
+    style,
+    onError,
+    fill,
+    width,
+    height,
+    unoptimized,
+    className = 'object-cover',
+    ...props
+  },
+  ref,
+) {
   const { attempt, retrySrc, retry } = useImageRetry(src)
 
   return (
     <Image
-      key={attempt}
+      {...props}
+      ref={ref}
       src={retrySrc}
       alt={alt}
-      fill
-      sizes={sizes}
       className={className}
-      priority={priority}
-      style={{ objectPosition: position }}
-      unoptimized={attempt > 0}
-      onError={retry}
+      fill={fill ?? (!width && !height)}
+      width={width}
+      height={height}
+      style={position ? { ...style, objectPosition: position } : style}
+      unoptimized={unoptimized || attempt > 0}
+      onError={(event) => {
+        if (attempt < 3) retry()
+        else onError?.(event)
+      }}
     />
   )
-}
+})
+
+export default RetryImage

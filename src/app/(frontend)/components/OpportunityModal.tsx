@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
+import RetryImage from './RetryImage'
 import FakeScrollbar from './FakeScrollbar'
 
 const TRANSITION_MS = 300
@@ -112,7 +113,7 @@ const OpportunityModal = ({ opportunity, isOpen, onClose }: OpportunityModalProp
             <div className="px-6">
               {imageUrl && (
                 <div className="w-full aspect-4/3 overflow-hidden bg-[#EBEBEB]">
-                  <Image
+                  <RetryImage
                     src={imageUrl}
                     alt={title}
                     width={450}

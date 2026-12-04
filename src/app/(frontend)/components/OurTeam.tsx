@@ -1,7 +1,7 @@
 'use client'
 
 import { gsap } from 'gsap'
-import Image from 'next/image'
+import Image from './RetryImage'
 import React from 'react'
 
 import type { Person, TeamRole } from '@/payload-types'

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from './RetryImage'
 import Link from 'next/link'
 import React from 'react'
 import type { IconType } from 'react-icons'

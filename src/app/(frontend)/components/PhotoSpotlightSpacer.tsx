@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import RetryImage from './RetryImage'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import FakeScrollbar from './FakeScrollbar'
@@ -219,7 +220,13 @@ export default function Spacer({
               className="absolute inset-x-0 -top-[40%] -bottom-[40%]"
               style={{ transform: `translateY(${scrollTop * PARALLAX_FACTOR}px)` }}
             >
-              <Image src={image} alt={title} fill priority className="object-cover object-center" />
+              <RetryImage
+                src={image}
+                alt={title}
+                fill
+                priority
+                className="object-cover object-center"
+              />
             </div>
             {/* Dark scrim (matches the shared Hero), with the gradient layered on top */}
             <div className="absolute inset-0 bg-black/50" />
@@ -247,7 +254,7 @@ export default function Spacer({
               <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
                 {galleryImages.map((src, i) => (
                   <div key={i} className="relative aspect-[4/3] w-full overflow-hidden">
-                    <Image
+                    <RetryImage
                       src={src}
                       alt={`${title} photo ${i + 1}`}
                       fill

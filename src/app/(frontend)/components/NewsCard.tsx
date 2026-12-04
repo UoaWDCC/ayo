@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
+import RetryImage from './RetryImage'
 
 interface NewsCardProps {
   title: string
@@ -45,7 +46,7 @@ const NewsCard = ({ title, date, description, type, author, slug, image }: NewsC
   return (
     <Link href={`/news/${slug}`} ref={cardRef} className="group block text-black">
       <div className="w-full aspect-4/3 overflow-hidden bg-[#EBEBEB]">
-        <Image
+        <RetryImage
           ref={imageRef}
           alt={title}
           src={image ?? '/hero-placeholder.jpg'}

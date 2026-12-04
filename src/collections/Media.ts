@@ -9,9 +9,9 @@ export const Media: CollectionConfig = {
   },
   admin: {
     group: 'Assets & Resources',
-    useAsTitle: 'filename',
+    useAsTitle: 'alt',
     description: 'Images and documents uploaded to the website.',
-    defaultColumns: ['filename', 'alt', 'updatedAt'],
+    defaultColumns: ['alt', 'filename', 'updatedAt'],
   },
   fields: [
     {
