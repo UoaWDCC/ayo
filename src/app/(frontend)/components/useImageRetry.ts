@@ -22,10 +22,11 @@ export function useImageRetry(src: string) {
 
   const retry = () => {
     if (attempt >= 3 || timer.current) return
+    const delay = 1000 * 2 ** attempt + Math.random() * 500
     timer.current = setTimeout(() => {
       timer.current = null
       setState({ src, attempt: attempt + 1 })
-    }, 1000)
+    }, delay)
   }
 
   return { attempt, retrySrc, retry }

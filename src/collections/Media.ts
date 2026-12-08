@@ -12,6 +12,7 @@ export const Media: CollectionConfig = {
     useAsTitle: 'alt',
     description: 'Images and documents uploaded to the website.',
     defaultColumns: ['alt', 'filename', 'updatedAt'],
+    pagination: { defaultLimit: 10, limits: [5, 10, 25, 50] },
   },
   fields: [
     {

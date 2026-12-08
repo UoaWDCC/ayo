@@ -20,7 +20,7 @@ describe('player photo', () => {
     )
     for (let retry = 1; retry <= 3; retry++) {
       fireEvent.error(screen.getByRole('img', { name: 'AYO player' }))
-      act(() => vi.advanceTimersByTime(1000))
+      act(() => vi.advanceTimersByTime(1000 * 2 ** (retry - 1) + 500))
       const url = new URL(
         screen.getByRole('img', { name: 'AYO player' }).getAttribute('src')!,
         window.location.href,

@@ -36,7 +36,7 @@ describe('EventCard', () => {
     vi.useFakeTimers()
     render(<EventCard event={{ ...event, image: '/api/media/file/poster.jpg' }} />)
     fireEvent.error(screen.getByAltText(event.title))
-    act(() => vi.advanceTimersByTime(1000))
+    act(() => vi.advanceTimersByTime(1500))
     expect(screen.getByAltText(event.title).getAttribute('src')).toContain(
       '/api/media/file/poster.jpg?imageRetry=1',
     )

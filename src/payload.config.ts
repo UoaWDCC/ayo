@@ -95,6 +95,7 @@ export default buildConfig({
   },
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
+    connectOptions: { maxPoolSize: 10, minPoolSize: 0, maxIdleTimeMS: 60000 },
   }),
   sharp,
   plugins: [
