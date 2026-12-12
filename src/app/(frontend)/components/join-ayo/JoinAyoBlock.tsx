@@ -381,7 +381,7 @@ export default function JoinAyoBlock({ block }: { block: JoinStageBlock }) {
                 return (
                   <div
                     key={moment.id ?? i}
-                    className="join-timeline-item absolute w-48 sm:w-60 [@media(max-height:720px)]:w-44"
+                    className="join-timeline-item absolute w-40 sm:w-60 max-md:!top-auto max-md:!bottom-[calc(50%+75px)] [@media(max-height:720px)]:w-40"
                     style={{
                       left: `${STAFF_PADDING + i * MILESTONE_SPACING}px`,
                       // Anchored to the staff's edges so a card never reaches the lines,
@@ -419,7 +419,7 @@ export default function JoinAyoBlock({ block }: { block: JoinStageBlock }) {
             {/* Fixed label, stays in viewport: bottom right on desktop; top left on phones,
                 where the lower milestone cards reach the bottom corner. */}
             <div
-              className={`join-timeline-label absolute left-6 top-4 md:left-auto md:top-auto md:bottom-5 md:right-8 z-30 pointer-events-none text-left md:text-right ${copyScrim}`}
+              className={`join-timeline-label absolute left-6 bottom-4 md:left-auto md:bottom-5 md:right-8 z-30 pointer-events-none text-left md:text-right ${copyScrim}`}
             >
               {history?.eyebrow && (
                 <span className="[@media(max-height:720px)]:hidden text-xs font-semibold uppercase tracking-[0.32em] text-white/55">

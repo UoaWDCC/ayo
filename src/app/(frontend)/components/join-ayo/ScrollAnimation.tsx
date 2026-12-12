@@ -68,8 +68,20 @@ export default function ScrollAnimation({
 
         const scoreTimeline = q('.join-score-timeline')[0]
         const scoreWidth = scoreTimeline?.offsetWidth ?? 0
-        const scoreDuration = Math.max(1.5, scoreWidth / SCORE_PX_PER_UNIT)
-        const at = (position: number) => position + scoreDuration - SCORE_BASE_DURATION
+        const mobile = !wideQuery.matches
+        const items = q('.join-timeline-item')
+        const firstItem = items[0]
+        const lastItem = items[items.length - 1]
+        const mobileStart = 8.1
+        const mobileMove = 8.9
+        const mobileDuration = Math.max(1.5, (scoreWidth - window.innerWidth) / 600)
+        const scoreDuration = mobile
+          ? mobileDuration
+          : Math.max(1.5, scoreWidth / SCORE_PX_PER_UNIT)
+        const scoreEnd = mobile
+          ? mobileMove + scoreDuration + 0.5
+          : 9.35 + scoreDuration - SCORE_BASE_DURATION
+        const at = (position: number) => position + scoreEnd - 9.35
         // Each milestone and note appears as the staff carries it into view, rather
         // than all at once while most of them are still off screen.
         const scoreTime = (el: HTMLElement) =>
@@ -108,7 +120,7 @@ export default function ScrollAnimation({
         gsap.set(q('.join-opening-title'), { autoAlpha: 1 })
         gsap.set(q(text.join(', ')), { autoAlpha: 0, y: TEXT_RISE })
         gsap.set(q(faded.join(', ')), { autoAlpha: 0 })
-        gsap.set(scoreTimeline ?? [], { x: () => window.innerWidth / 2 - 16 })
+        gsap.set(scoreTimeline ?? [], { x: () => window.innerWidth / 2 - 16, y: mobile ? 80 : 0 })
 
         const timeline = gsap.timeline({ defaults: { ease: 'none' }, paused: true })
 
@@ -148,17 +160,33 @@ export default function ScrollAnimation({
         fadeOut(q('.join-photo-wrap'), 7.1)
 
         // History: the staff slides past and its milestones fade in on arrival.
-        fadeIn(q('.join-score'), 7.35)
-        textIn(q('.join-timeline-label'), SCORE_START)
-        fadeIn(q('.join-timeline-clef'), SCORE_START)
-        timeline.fromTo(
-          scoreTimeline ?? [],
-          { x: () => window.innerWidth / 2 - 16 },
-          { x: () => -(scoreWidth - window.innerWidth), duration: scoreDuration, ease: 'none' },
-          SCORE_START,
-        )
-        q('.join-timeline-item, .join-timeline-note').forEach((el) => fadeIn([el], scoreTime(el)))
-        fadeOut(q('.join-score, .join-timeline-label'), at(9.35))
+        if (mobile && firstItem && lastItem) {
+          const centerItem = (item: HTMLElement) =>
+            window.innerWidth / 2 - item.offsetLeft - item.offsetWidth / 2
+          gsap.set(q('.join-timeline-item, .join-timeline-note, .join-timeline-clef'), {
+            autoAlpha: 1,
+          })
+          fadeIn(q('.join-score'), mobileStart)
+          textIn(q('.join-timeline-label'), mobileStart)
+          timeline.fromTo(
+            scoreTimeline ?? [],
+            { x: () => centerItem(firstItem) },
+            { x: () => centerItem(lastItem), duration: scoreDuration, ease: 'none' },
+            mobileMove,
+          )
+        } else {
+          fadeIn(q('.join-score'), 7.35)
+          textIn(q('.join-timeline-label'), SCORE_START)
+          fadeIn(q('.join-timeline-clef'), SCORE_START)
+          timeline.fromTo(
+            scoreTimeline ?? [],
+            { x: () => window.innerWidth / 2 - 16 },
+            { x: () => -(scoreWidth - window.innerWidth), duration: scoreDuration, ease: 'none' },
+            SCORE_START,
+          )
+          q('.join-timeline-item, .join-timeline-note').forEach((el) => fadeIn([el], scoreTime(el)))
+        }
+        fadeOut(q('.join-score, .join-timeline-label'), scoreEnd)
 
         // Sections, then the closing lines and the call to action.
         fadeIn(q('.join-sections'), at(9.85))
