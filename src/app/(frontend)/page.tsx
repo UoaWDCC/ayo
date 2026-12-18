@@ -151,7 +151,7 @@ export default async function LandingPage() {
                       type={categoryLabel(post.category)}
                       author={post.author ?? ''}
                       slug={post.slug ?? ''}
-                      image={getPhotoUrl(post.photos?.[0]?.photo)}
+                      image={getPhotoUrl(post.photos?.[0]?.photo, 'card')}
                     />
                   </div>
                 ))}

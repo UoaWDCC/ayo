@@ -35,7 +35,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
     slug: related.slug ?? '',
     title: related.title,
     date: formatPublishedDate(related.publishedDate),
-    image: getPhotoUrl(related.photos?.[0]?.photo),
+    image: getPhotoUrl(related.photos?.[0]?.photo, 'card'),
   }))
 
   return (

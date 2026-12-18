@@ -1,6 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import type { Post, Media } from '@/payload-types'
+import { mediaUrl, type SizeName } from './media'
 
 export { categoryLabel, formatPublishedDate, richTextToPlainText } from './postPresentation'
 
@@ -49,9 +50,11 @@ export async function getRelatedPosts(currentSlug: string, count = 3): Promise<P
     return []
   }
 }
-export function getPhotoUrl(photo: string | number | Media | null | undefined): string | null {
-  if (typeof photo === 'object' && photo !== null) {
-    return photo.url ?? null
-  }
-  return null
+
+/** Returns the URL of a post photo's resized copy (see mediaUrl), or null if there's no populated photo. */
+export function getPhotoUrl(
+  photo: string | number | Media | null | undefined,
+  size: SizeName = 'desktop',
+): string | null {
+  return mediaUrl(photo, size)
 }
