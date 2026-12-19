@@ -1,6 +1,6 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import type { Media } from '@/payload-types'
+import { mediaUrl } from './media'
 import { safeHref } from './urls'
 
 /**
@@ -70,11 +70,6 @@ export function formatDeadline(iso: string): string {
   )}${period} ${part('timeZoneName')}`
 }
 
-function mediaUrl(image: string | number | Media | null | undefined): string | undefined {
-  if (typeof image === 'object' && image !== null) return image.url ?? undefined
-  return undefined
-}
-
 /**
  * The opportunities still open for applications, soonest deadline first.
  * Ones whose closing date has passed are left out rather than listed under an
@@ -106,7 +101,7 @@ export async function getOpportunities(): Promise<OpportunityListing[]> {
           description: doc.description,
           applyUrl: safeHref(doc.applyUrl),
           value: doc.value ?? undefined,
-          imageUrl: mediaUrl(doc.image),
+          imageUrl: mediaUrl(doc.image, 'desktop') ?? undefined,
         },
       ]
     })

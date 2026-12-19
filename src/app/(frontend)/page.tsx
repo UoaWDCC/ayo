@@ -20,7 +20,7 @@ import {
   richTextToPlainText,
   getPhotoUrl,
 } from '@/lib/posts'
-import type { Media } from '@/payload-types'
+import { mediaUrl } from '@/lib/media'
 
 // How many upcoming events / latest articles the home page previews before linking out.
 const PREVIEW_COUNT = 3
@@ -45,8 +45,7 @@ export default async function LandingPage() {
 
   const quoteImage = quoteBlock?.image
 
-  const quoteImageUrl =
-    typeof quoteImage === 'object' && quoteImage !== null ? (quoteImage as Media).url : undefined
+  const quoteImageUrl = mediaUrl(quoteImage, 'desktop') ?? undefined
 
   const upcomingPreview = [...upcoming]
     .sort((a, b) => new Date(a.deadlineDate).getTime() - new Date(b.deadlineDate).getTime())

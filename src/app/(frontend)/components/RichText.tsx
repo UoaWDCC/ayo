@@ -3,6 +3,7 @@ import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import type { DefaultNodeTypes } from '@payloadcms/richtext-lexical'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import NextImage from 'next/image'
+import { mediaUrl } from '@/lib/media'
 
 const jsxConverters: JSXConvertersFunction<DefaultNodeTypes> = ({ defaultConverters }) => ({
   ...defaultConverters,
@@ -23,7 +24,7 @@ const jsxConverters: JSXConvertersFunction<DefaultNodeTypes> = ({ defaultConvert
     return (
       <div className="my-8 flex justify-center">
         <NextImage
-          src={url}
+          src={mediaUrl(uploadDoc, 'desktop') ?? url}
           alt={alt ?? ''}
           width={width ?? 800}
           height={height ?? 600}

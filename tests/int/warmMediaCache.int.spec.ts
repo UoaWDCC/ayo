@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Media } from '@/payload-types'
 import { warmMediaCache, warmPaths } from '@/hooks/warmMediaCache'
+                                                                              import { resolveHeroImage } from '@/lib/heroImage'
 
 // after() runs its callback straight away; tests await it through after.mock.results.
 const { after } = vi.hoisted(() => ({ after: vi.fn((fn: () => Promise<void>) => fn()) }))
@@ -44,6 +45,13 @@ describe('warmPaths', () => {
   })
   it('warms one source when card and desktop resolve to the same URL', () => {
     expect(warmPaths({ ...image, sizes: {} })).toHaveLength(7)
+  })
+  it('covers the banner image a page hero requests', () => {
+    const hero = resolveHeroImage({ ...image, width: 4000, height: 3000 })
+    expect(hero).toEqual({ url: '/api/media/file/a-2048.jpg', width: 4000, height: 3000 })
+    expect(warmPaths(image)).toContain(
+      `/_next/image?url=${encodeURIComponent(hero.url)}&w=1080&q=75`,
+    )
   })
 })
 

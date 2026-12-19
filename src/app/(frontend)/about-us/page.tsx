@@ -10,7 +10,7 @@ import { createIntroConverters } from '../components/richTextConverters'
 
 import { getPageBySlug } from '@/lib/getPageBySlug'
 import { resolveHeroImage } from '@/lib/heroImage'
-import type { Media } from '@/payload-types'
+import { mediaUrl } from '@/lib/media'
 
 const bulletConverters = createIntroConverters('about-bullets-fade')
 
@@ -41,20 +41,9 @@ export default async function AboutUsPage() {
 
   const heroImage = resolveHeroImage(heroBlock?.backgroundImage, '/about-us-hero.jpg')
   const quoteImage = quoteBlock?.image
-  const quoteImageUrl =
-    typeof quoteImage === 'object' && quoteImage !== null
-      ? ((quoteImage as Media).url ?? undefined)
-      : undefined
-
-  const futureImageUrl =
-    typeof futureImage?.image === 'object' && futureImage.image !== null
-      ? ((futureImage.image as Media).url ?? undefined)
-      : undefined
-
-  const leadershipImageUrl =
-    typeof leadershipImage?.image === 'object' && leadershipImage.image !== null
-      ? ((leadershipImage.image as Media).url ?? undefined)
-      : undefined
+  const quoteImageUrl = mediaUrl(quoteImage, 'desktop') ?? undefined
+  const futureImageUrl = mediaUrl(futureImage?.image, 'desktop') ?? undefined
+  const leadershipImageUrl = mediaUrl(leadershipImage?.image, 'desktop') ?? undefined
 
   const { docs: people } = await payload.find({
     collection: 'people',

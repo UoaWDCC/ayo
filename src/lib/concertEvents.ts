@@ -1,6 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import type { Concert, Media } from '@/payload-types'
+import type { Concert } from '@/payload-types'
+import { mediaUrl } from './media'
 import { richTextToPlainText } from '@/admin/components/shared/richTextToPlainText'
 import { formatNZDateTime } from './concertDates'
 import { concertLink, concertResourceLinks } from './concertLinks'
@@ -43,11 +44,7 @@ function concertToEvent(concert: Concert, now: Date): AgendaEvent {
   const nearest = upcoming || sorted[sorted.length - 1]
   const isUpcoming = Boolean(upcoming)
 
-  const photo = concert.photo
-  const image =
-    typeof photo === 'object' && photo !== null
-      ? (photo as Media).url || '/hero-placeholder.jpg'
-      : '/hero-placeholder.jpg'
+  const image = mediaUrl(concert.photo, 'desktop') ?? '/hero-placeholder.jpg'
 
   const links = concertResourceLinks(concert)
   const booking = sorted.find((p) => new Date(p.dateTime) >= now && concertLink(p.bookingUrl))

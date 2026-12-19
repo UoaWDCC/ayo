@@ -3,6 +3,7 @@ import Image from '../RetryImage'
 import Button from '../Button'
 import ScrollAnimation from './ScrollAnimation'
 import { safeHref } from '@/lib/urls'
+import { mediaUrl } from '@/lib/media'
 import type { Media, Page } from '@/payload-types'
 
 export type JoinStageBlock = Extract<
@@ -15,7 +16,7 @@ const PLACEHOLDER = '/grey_rectangle.png'
 /** A populated Media doc's URL and alt text, or the grey placeholder while a photo is unset. */
 function photo(image: Media | string | null | undefined, fallbackAlt: string) {
   if (typeof image === 'object' && image?.url) {
-    return { src: image.url, alt: image.alt || fallbackAlt }
+    return { src: mediaUrl(image, 'desktop') ?? image.url, alt: image.alt || fallbackAlt }
   }
   return { src: PLACEHOLDER, alt: fallbackAlt }
 }
@@ -48,7 +49,7 @@ function SceneBackdrop({
   return (
     <div className={`join-scene-backdrop ${className} absolute inset-0 z-10 opacity-0`}>
       <Image
-        src={image.url}
+        src={mediaUrl(image, 'desktop') ?? image.url}
         alt={image.alt || ''}
         fill
         sizes="100vw"

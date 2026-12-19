@@ -1,4 +1,5 @@
 import type { Media } from '@/payload-types'
+import { mediaUrl } from '@/lib/media'
 
 /** Every hero fallback bundled in /public is 2048x1364. */
 const FALLBACK_SIZE = { width: 2048, height: 1364 }
@@ -26,7 +27,7 @@ export function resolveHeroImage(
 ): HeroImage {
   if (typeof image === 'object' && image !== null && image.url) {
     return {
-      url: image.url,
+      url: mediaUrl(image, 'desktop') ?? image.url,
       width: image.width ?? FALLBACK_SIZE.width,
       height: image.height ?? FALLBACK_SIZE.height,
     }

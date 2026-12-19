@@ -5,6 +5,7 @@ import Image from './RetryImage'
 import React from 'react'
 
 import type { Person, TeamRole } from '@/payload-types'
+import { mediaUrl } from '@/lib/media'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import PersonDetailsPanel, { type PersonPanelData } from './PersonDetailsPanel'
@@ -66,10 +67,7 @@ function getTeamSections(team: Person[]) {
       panel: {
         name: person.name,
         role: teamRole.roleName,
-        imageUrl:
-          typeof person.photo === 'object' && person.photo !== null && person.photo.url
-            ? person.photo.url
-            : undefined,
+        imageUrl: mediaUrl(person.photo, 'desktop') ?? undefined,
         imagePosition:
           typeof person.photo === 'object' && person.photo !== null
             ? `${person.photo.focalX ?? 50}% ${person.photo.focalY ?? 50}%`

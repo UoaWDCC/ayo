@@ -7,6 +7,7 @@ import Card from './Card'
 import StaggerReveal from './StaggerReveal'
 import { createSubsectionConverters } from './richTextConverters'
 import type { Person } from '@/payload-types'
+import { mediaUrl } from '@/lib/media'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 
 type GridProps = {
@@ -88,10 +89,7 @@ const Grid = ({
                 typeof person.role === 'object' && person.role !== null
                   ? person.role.roleName
                   : undefined,
-              imageUrl:
-                typeof person.photo === 'object' && person.photo !== null && person.photo.url
-                  ? person.photo.url
-                  : undefined,
+              imageUrl: mediaUrl(person.photo, 'desktop') ?? undefined,
               imagePosition:
                 typeof person.photo === 'object' && person.photo !== null
                   ? `${person.photo.focalX ?? 50}% ${person.photo.focalY ?? 50}%`
