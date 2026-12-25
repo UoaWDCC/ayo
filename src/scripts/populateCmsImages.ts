@@ -133,6 +133,7 @@ export async function importReviewedImage(
         mimetype: metadata.format === 'png' ? 'image/png' : 'image/jpeg',
         size: data.length,
       },
+      context: { disableWarm: true },
       overrideAccess: true,
     })
   }

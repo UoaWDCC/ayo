@@ -1,9 +1,10 @@
 import type { CollectionConfig } from 'payload'
 import { protectUsedMedia } from '@/hooks/protectUsedMedia'
+import { warmMediaCache } from '@/hooks/warmMediaCache'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  hooks: { beforeDelete: [protectUsedMedia] },
+  hooks: { beforeDelete: [protectUsedMedia], afterChange: [warmMediaCache] },
   access: {
     read: () => true,
   },

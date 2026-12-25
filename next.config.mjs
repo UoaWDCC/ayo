@@ -14,6 +14,9 @@ const nextConfig = {
     // Our largest uploads are ~2048px wide, so a 3840px entry in the srcset only ever
     // upscales the source: more bytes over the wire and more work for sharp, no more detail.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+
+    // Caches every Next.js optimized image for atleast 2 weeks.
+    minimumCacheTTL: 60 * 60 * 24 * 14,
     remotePatterns: [
       { protocol: 'https', hostname: '**.cdninstagram.com' },
       { protocol: 'https', hostname: '**.fbcdn.net' },

@@ -41,7 +41,7 @@ export default async function NewsPage() {
     publishDate: post.publishedDate ?? '',
     description: richTextToPlainText(post.description),
     author: post.author ?? '',
-    image: getPhotoUrl(post.photos?.[0]?.photo),
+    image: getPhotoUrl(post.photos?.[0]?.photo, 'card'),
   }))
 
   return (

@@ -9,6 +9,7 @@ import StaggerReveal from '../components/StaggerReveal'
 import { createIntroConverters } from '../components/richTextConverters'
 import { getPageBySlug } from '@/lib/getPageBySlug'
 import { resolveHeroImage } from '@/lib/heroImage'
+import { mediaUrl } from '@/lib/media'
 
 import { getPartners } from '@/lib/getPartners'
 import SponsorList from '../components/SponsorList'
@@ -39,8 +40,7 @@ export default async function SupportUsPage() {
 
   const quoteImage = quoteBlock?.image
 
-  const quoteImageUrl =
-    typeof quoteImage === 'object' && quoteImage !== null ? quoteImage.url : undefined
+  const quoteImageUrl = mediaUrl(quoteImage, 'desktop') ?? undefined
 
   const partners = await getPartners()
 
@@ -108,7 +108,7 @@ export default async function SupportUsPage() {
         sponsors={partners.map((p) => ({
           id: p.id,
           name: p.name,
-          imageUrl: typeof p.logo === 'object' && p.logo?.url ? p.logo.url : undefined,
+          imageUrl: mediaUrl(p.logo, 'card') ?? undefined,
         }))}
       />
 
